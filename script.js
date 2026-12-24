@@ -30,14 +30,14 @@ const nextButton = document.querySelector("#next-button");
 
 function shuffleArray(array) {
   for (let i = array.length - 1; i > 0; i--) {
-    let random = Math.floor(Math.random() * (i + 1));
+    const random = Math.floor(Math.random() * (i + 1));
 
     [array[i], array[random]] = [array[random], array[i]];
   }
 }
 
 function scrambleWord(word) {
-  let letters = word.split("");
+  const letters = word.split("");
   shuffleArray(letters);
   return letters.join("");
 }
@@ -69,17 +69,53 @@ function updateScore() {
 }
 
 function handleGuessSubmit(event) {
-  guessForm.addEventListener("submit", handleGuessSubmit);
-  event.preventDefault;
+  event.preventDefault();
+  if (checkGuess(guessInput.value)) {
+    updateScore();
+
+    feedbackDisplay.textContent = "Correct!";
+    guessInput.disabled = true;
+  } else {
+    feedbackDisplay.textContent = "Incorrect, try again!";
+  }
 }
 
-function handleNextWord() {}
+function handleNextWord() {
+  guessInput.disabled = false;
+  guessInput.value = "";
+  feedbackDisplay.textContent = "Enter your guess below.";
+  getNextWord();
+  roundDisplay.textContent = `Round ${round}`;
+}
 
-function endGame() {}
+function endGame() {
+  guessInput.disabled = true;
+  nextButton.disabled = true;
+  feedbackDisplay.textContent = "Game over!";
+  scoreDisplay.textContent = score;
+}
 
-function startGame() {}
+function startGame() {
+  score = 0;
+  round = 0;
+  remainingWords = [...words];
 
-function setupEventListeners() {}
+  shuffleArray(remainingWords);
+
+  guessInput.disabled = false;
+  nextButton.disabled = false;
+
+  scoreDisplay.textContent = 0;
+
+  feedbackDisplay.textContent = "Enter your guess below.";
+  getNextWord();
+  roundDisplay.textContent = `Round ${round}`;
+}
+
+function setupEventListeners() {
+  guessForm.addEventListener("submit", handleGuessSubmit);
+  nextButton.addEventListener("click", handleNextWord);
+}
 
 setupEventListeners();
 startGame();
