@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scramble</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="game-container">
+      <header>
+        <h1>Word Scramble</h1>
+        <p>Unscramble the letters to find the word.</p>
+      </header>
+
+      <section class="score-section">
+        <p>Score</p>
+        <h2 id="score">0</h2>
+      </section>
+
+      <section class="game-section">
+        <p id="round">Round 1</p>
+
+        <div class="word-display">
+          <h2 id="scrambled-word">--------</h2>
+        </div>
+
+        <p id="feedback">Enter your guess below.</p>
+
+        <form id="guess-form">
+          <input
+            type="text"
+            id="guess-input"
+            placeholder="Your answer..."
+            autocomplete="off"
+            required
+          />
+
+          <button type="submit">Submit</button>
+        </form>
+
+        <button id="next-button" type="button">Next Word</button>
+      </section>
+    </main>
+  </body>
+</html>
